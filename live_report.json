@@ -1,0 +1,80 @@
+{
+  "mode": "live:cli",
+  "n_tasks": 3,
+  "k_per_task": 1,
+  "effort": "high",
+  "success_rate_mean": 1.0,
+  "success_rate_stdev": 0.0,
+  "total_cost_usd": 3.513,
+  "per_task": [
+    {
+      "task": "median_bug",
+      "k": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "mean_iterations": 9,
+      "mean_cost_usd": 0.9913,
+      "runs": [
+        {
+          "task": "median_bug",
+          "submitted": true,
+          "grading_passed": true,
+          "success": true,
+          "iterations": 9,
+          "summary": "The root cause was in `calc.py`'s `median`, which always returned `s[n // 2]` \u2014 correct for odd-length lists but for even-length lists that picks the upper of the two middle elements instead of averaging them, so `median([1, 2, 3, 4])` returned 3 instead of 2.5. The fix adds an even-length branch that returns `(s[n // 2 - 1] + s[n // 2]) / 2`, leaving the odd-length path untouched. A new test file, `test_calc_median_even.py`, adds regression tests covering sorted and unsorted even-length inputs (both fail on the original code) plus an odd-length sanity check; `python -m pytest -q` now passes all 5 tests.",
+          "usage": {
+            "calls": 9,
+            "cost_usd": 0.9913,
+            "mode": "cli"
+          }
+        }
+      ]
+    },
+    {
+      "task": "mutable_default",
+      "k": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "mean_iterations": 14,
+      "mean_cost_usd": 1.2327,
+      "runs": [
+        {
+          "task": "mutable_default",
+          "submitted": true,
+          "grading_passed": true,
+          "success": true,
+          "iterations": 14,
+          "summary": "The root cause was a mutable default argument in `Order.__init__` (`orders.py:6`): the signature was `def __init__(self, customer, items=[])`, and in Python that default list is created once at function-definition time and shared by every `Order` constructed without an explicit `items` argument \u2014 so when one order appended to `self.items`, every other default-constructed order saw the same list, which is exactly the cross-customer cart merging seen in production. The fix changes the default to `items=None` and assigns `self.items = items if items is not None else []`, giving each order its own fresh list while preserving the existing behavior of adopting an explicitly passed list. I confirmed the new regression tests in `test_orders_isolation.py` fail against the original code (the second order started with the first order's item) and that the full suite (`python -m pytest -q`) passes after the fix.",
+          "usage": {
+            "calls": 14,
+            "cost_usd": 1.2327,
+            "mode": "cli"
+          }
+        }
+      ]
+    },
+    {
+      "task": "scheduler_overlap",
+      "k": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "mean_iterations": 14,
+      "mean_cost_usd": 1.289,
+      "runs": [
+        {
+          "task": "scheduler_overlap",
+          "submitted": true,
+          "grading_passed": true,
+          "success": true,
+          "iterations": 14,
+          "summary": "The root cause was in `intervals.py:7` \u2014 the `overlaps` function used inclusive comparisons (`start_a <= end_b and start_b <= end_a`) even though the scheduler works with half-open `[start, end)` intervals, so a booking ending exactly when another starts (e.g. 10:00\u201311:00 followed by 11:00\u201312:00) was falsely reported as a conflict. The fix changes both comparisons to strict (`start_a < end_b and start_b < end_a`), which is the correct overlap test for half-open intervals: back-to-back bookings are now accepted while genuinely overlapping ones are still rejected. I added `test_back_to_back.py` with regression tests covering back-to-back bookings in both orders plus a partial-overlap case that must still raise `ConflictError`; the back-to-back tests fail on the original code and the full suite (`python -m pytest -q`, 6 tests) passes with the fix.",
+          "usage": {
+            "calls": 14,
+            "cost_usd": 1.289,
+            "mode": "cli"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "bug_report": "calc.median() returns the wrong value for even-length inputs. For example median([1, 2, 3, 4]) returns 3 but should return 2.5 (the average of the two middle values). Odd-length inputs are fine.",
+  "test_command": "python -m pytest -q",
+  "grading_file": "grading/test_grading.py"
+}

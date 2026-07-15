@@ -1,0 +1,5 @@
+# Fable 5 refusal-fallback params (server-side-fallback) need a recent SDK.
+# If create() rejects `fallbacks`/`betas`, upgrade: pip install -U anthropic
+anthropic>=0.70
+pytest>=8.0
+matplotlib>=3.8

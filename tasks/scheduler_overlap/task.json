@@ -1,0 +1,5 @@
+{
+  "bug_report": "The meeting room scheduler rejects back-to-back bookings. Booking 10:00-11:00 and then 11:00-12:00 in the same room is refused with a conflict error, but a meeting that ends at 11:00 and one that starts at 11:00 do not actually overlap. Genuinely overlapping bookings must still be rejected.",
+  "test_command": "python -m pytest -q",
+  "grading_file": "grading/test_grading.py"
+}

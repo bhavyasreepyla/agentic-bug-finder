@@ -1,0 +1,5 @@
+{
+  "bug_report": "Orders are leaking items into each other. If I create one Order, add an item, and then create a brand-new Order, the new order already contains the first order's item. Each Order should start empty and track only its own items. Reproduced in production with two customers' carts merging.",
+  "test_command": "python -m pytest -q",
+  "grading_file": "grading/test_grading.py"
+}

@@ -1,0 +1,22 @@
+# secrets — never commit keys
+.env
+*.key
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# run artifacts (regenerate with the commands in README)
+mock_report.json
+sweep_report.json
+report.json
+sweep.png
+
+# private, never commit (also lives one level up)
+CONTEXT_BHAVYA_PRIVATE.md
+
+# console logs (live_*.json experiment records ARE committed)
+live_console.txt
+live_*_console.txt
